@@ -11,12 +11,36 @@ telco-churn/
 ├── churn_analysis.ipynb    # full analysis: EDA, training, evaluation, insights
 ├── train.py                # script version: trains and saves the best model
 ├── app.py                  # Streamlit web app for live predictions
+├── run.sh                  # one-command launcher: setup + train + start app
 ├── models/churn_model.joblib
 ├── reports/                # metrics.json, ROC curves, confusion matrix, comparison chart
 └── requirements.txt
 ```
 
 ## How to run
+
+### Quick start (one command)
+```bash
+./run.sh
+```
+`run.sh` does everything in one step:
+1. Creates a `.venv` virtual environment and installs `requirements.txt` (only if `.venv` doesn't already exist)
+2. Trains the models with `train.py` and saves `models/churn_model.joblib`
+3. Starts the Streamlit app at http://localhost:8501
+
+Stop the app with **Ctrl+C**. Any extra arguments are passed to Streamlit, e.g. `./run.sh --server.port 8502`.
+
+The script works from any folder, so you can call it by its full path:
+```bash
+/path/to/telco-churn/run.sh
+```
+or make it a command you can type anywhere:
+```bash
+mkdir -p ~/.local/bin && ln -sf "$(pwd)/run.sh" ~/.local/bin/churn   # run once, from the project folder
+churn
+```
+
+### Manual steps
 ```bash
 pip install -r requirements.txt
 python train.py               # trains the models and saves models/churn_model.joblib
