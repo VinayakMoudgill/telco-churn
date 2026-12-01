@@ -25,10 +25,10 @@ telco-churn/
 ```
 `run.sh` does everything in one step:
 1. Creates a `.venv` virtual environment and installs `requirements.txt` (only if `.venv` doesn't already exist)
-2. Trains the models with `train.py` and saves `models/churn_model.joblib`
-3. Starts the Streamlit app at http://localhost:8501
+2. Trains the models with `train.py` and saves `models/churn_model.joblib` (only if no model is saved yet; use `./run.sh --retrain` to force it)
+3. Starts the Streamlit app and prints the link, http://localhost:8501 by default (if that port is busy it uses the next free one)
 
-Stop the app with **Ctrl+C**. Any extra arguments are passed to Streamlit, e.g. `./run.sh --server.port 8502`.
+Stop the app with **Ctrl+C**. To choose the port, run `PORT=8600 ./run.sh`. Any other arguments are passed to Streamlit.
 
 The script works from any folder, so you can call it by its full path:
 ```bash
